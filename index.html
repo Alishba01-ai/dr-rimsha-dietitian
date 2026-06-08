@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ڈاکٹر رمشاء محمود — ماہرِ غذائیت</title>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #e05a00;
+  --orange2: #ff7a1a;
+  --dark: #1a0a00;
+  --green: #1a5c35;
+  --gold: #f5c842;
+  --white: #fff;
+  --light: #fff8f2;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Scheherazade New', serif;
+  background: var(--dark);
+  color: #fff;
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* ===================== NAVBAR ===================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(26,10,0,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--orange);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  direction: ltr;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-wa {
+  background: #25D366;
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  direction: ltr;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+}
+.nav-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.5); }
+
+/* ===================== HERO ===================== */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 80px;
+}
+
+/* Animated gradient background */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(224,90,0,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(245,200,66,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(26,92,53,0.2) 0%, transparent 40%),
+    linear-gradient(135deg, #1a0a00 0%, #2d1200 50%, #1a0a00 100%);
+  animation: bgPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.12); }
+}
+
+/* Floating 3D food shapes */
+.floating-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatShape linear infinite;
+  opacity: 0.15;
+}
+
+.shape:nth-child(1) { width:80px; height:80px; background:var(--orange); top:10%; left:5%; animation-duration:14s; animation-delay:0s; }
+.shape:nth-child(2) { width:50px; height:50px; background:var(--gold); top:70%; left:8%; animation-duration:10s; animation-delay:2s; }
+.shape:nth-child(3) { width:120px; height:120px; background:var(--green); top:20%; right:8%; animation-duration:18s; animation-delay:1s; }
+.shape:nth-child(4) { width:60px; height:60px; background:var(--orange2); top:60%; right:5%; animation-duration:12s; animation-delay:3s; }
+.shape:nth-child(5) { width:40px; height:40px; background:var(--gold); top:85%; left:50%; animation-duration:9s; animation-delay:1.5s; }
+
+@keyframes floatShape {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  33% { transform: translateY(-40px) rotate(120deg) scale(1.1); }
+  66% { transform: translateY(20px) rotate(240deg) scale(0.9); }
+  100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-text { animation: slideInRight 0.9s ease-out; }
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--orange);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+  direction: ltr;
+}
+
+.hero-name {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.hero-name span { color: var(--gold); }
+
+.hero-title {
+  font-size: 22px;
+  color: var(--orange2);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.hero-degree {
+  display: inline-block;
+  background: rgba(224,90,0,0.2);
+  border: 1px solid var(--orange);
+  border-radius: 6px;
+  padding: 5px 14px;
+  font-size: 14px;
+  color: var(--gold);
+  margin-bottom: 6px;
+  direction: ltr;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hero-allied {
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 6px;
+}
+
+.hero-address {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  direction: ltr;
+  transition: all 0.3s;
+  box-shadow: 0 6px 25px rgba(37,211,102,0.45);
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 6px 25px rgba(37,211,102,0.45); }
+  50% { box-shadow: 0 6px 40px rgba(37,211,102,0.75); }
+}
+
+.btn-wa:hover { transform: translateY(-3px) scale(1.04); }
+
+.btn-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid rgba(255,255,255,0.3);
+  direction: ltr;
+  transition: all 0.3s;
+}
+.btn-scroll:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Hero visual — 3D food scene */
+.hero-visual {
+  position: relative;
+  height: 500px;
+  animation: slideInLeft 0.9s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Big 3D plate */
+.plate-3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #2d8b45 0deg 60deg,
+    #e05a00 60deg 120deg,
+    #f5c842 120deg 180deg,
+    #c0392b 180deg 240deg,
+    #1a5c35 240deg 300deg,
+    #ff7a1a 300deg 360deg
+  );
+  box-shadow:
+    0 0 0 12px rgba(255,255,255,0.08),
+    0 0 0 24px rgba(224,90,0,0.15),
+    0 30px 80px rgba(0,0,0,0.5),
+    inset 0 -20px 40px rgba(0,0,0,0.3);
+  animation: rotatePlate 20s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes rotatePlate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.plate-inner {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9f0, #ffe0b2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4), inset 0 -5px 20px rgba(0,0,0,0.1);
+  animation: rotatePlate 20s linear infinite reverse;
+}
+
+/* Orbiting food icons */
+.orbit {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  animation: orbitSpin 12s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.orbit-item {
+  position: absolute;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  animation: orbitSpin 12s linear infinite reverse;
+}
+
+.orbit-item:nth-child(1) { top: -28px; left: calc(50% - 28px); }
+.orbit-item:nth-child(2) { top: calc(50% - 28px); right: -28px; }
+.orbit-item:nth-child(3) { bottom: -28px; left: calc(50% - 28px); }
+.orbit-item:nth-child(4) { top: calc(50% - 28px); left: -28px; }
+
+/* Stat badges floating */
+.stat-badge {
+  position: absolute;
+  background: rgba(26,10,0,0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--orange);
+  border-radius: 12px;
+  padding: 10px 16px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(224,90,0,0.3);
+}
+
+.stat-badge:nth-child(6) { top: 20px; right: -10px; animation: floatBadge1 4s ease-in-out infinite; }
+.stat-badge:nth-child(7) { bottom: 50px; right: -20px; animation: floatBadge2 5s ease-in-out infinite; }
+.stat-badge:nth-child(8) { bottom: 20px; left: 0px; animation: floatBadge1 3.5s ease-in-out infinite; }
+
+@keyframes floatBadge1 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes floatBadge2 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+.stat-num { font-size: 22px; font-weight: 700; color: var(--gold); font-family: 'Poppins', sans-serif; direction: ltr; }
+.stat-label { font-size: 11px; color: #ccc; font-family: 'Poppins', sans-serif; direction: ltr; }
+
+/* ===================== SECTION COMMON ===================== */
+section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+
+.sec-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.sec-title h2 {
+  font-size: 42px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.sec-title h2 span { color: var(--gold); }
+
+.sec-title p {
+  font-size: 16px;
+  color: #aaa;
+  font-family: 'Poppins', sans-serif;
+  direction: ltr;
+}
+
+.sec-line {
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--gold));
+  margin: 12px auto;
+  border-radius: 2px;
+}
+
+/* ===================== SERVICES ===================== */
+#services {
+  background: linear-gradient(180deg, #1a0a00 0%, #2d1200 50%, #1a0a00 100%);
+  max-width: 100%;
+  padding: 80px 40px;
+}
+
+#services-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.service-card {
+  background: linear-gradient(135deg, rgba(224,90,0,0.12), rgba(245,200,66,0.06));
+  border: 1px solid rgba(224,90,0,0.35);
+  border-radius: 16px;
+  padding: 22px 16px;
+  text-align: center;
+  transition: all 0.35s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--gold));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--orange);
+  box-shadow: 0 12px 40px rgba(224,90,0,0.25);
+  background: linear-gradient(135deg, rgba(224,90,0,0.2), rgba(245,200,66,0.1));
+}
+
+.service-icon { font-size: 40px; margin-bottom: 10px; display: block; }
+.service-title { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.service-sub { font-size: 12px; color: #aaa; font-family: 'Poppins', sans-serif; direction: ltr; }
+
+/* ===================== WHY US ===================== */
+#why {
+  max-width: 100%;
+  padding: 80px 40px;
+  background: #0d0500;
+}
+
+#why-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.why-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.why-card:hover {
+  background: rgba(224,90,0,0.12);
+  border-color: var(--orange);
+  transform: translateY(-6px);
+}
+
+/* 3D icon circle */
+.why-icon-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  position: relative;
+}
+
+.why-icon-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(var(--orange), var(--gold), var(--orange));
+  animation: spinBorder 4s linear infinite;
+  z-index: 0;
+}
+
+.why-icon-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #1a0a00;
+  z-index: 1;
+}
+
+.why-icon-inner {
+  position: relative;
+  z-index: 2;
+  font-size: 34px;
+}
+
+@keyframes spinBorder {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.why-title { font-size: 20px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+.why-desc { font-size: 14px; color: #bbb; font-family: 'Poppins', sans-serif; line-height: 1.7; direction: ltr; text-align: left; }
+
+/* ===================== 3D FOOD SHOWCASE ===================== */
+#foods {
+  max-width: 100%;
+  padding: 80px 40px;
+  background: linear-gradient(180deg, #0d0500, #1a0a00);
+  overflow: hidden;
+}
+
+#foods-inner { max-width: 1200px; margin: 0 auto; }
+
+.food-ticker {
+  display: flex;
+  gap: 20px;
+  animation: ticker 25s linear infinite;
+  width: max-content;
+  margin-bottom: 20px;
+}
+
+.food-ticker2 {
+  display: flex;
+  gap: 20px;
+  animation: ticker2 20s linear infinite;
+  width: max-content;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes ticker2 {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.food-chip {
+  background: linear-gradient(135deg, rgba(224,90,0,0.2), rgba(245,200,66,0.1));
+  border: 1px solid rgba(224,90,0,0.4);
+  border-radius: 50px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(224,90,0,0.15);
+}
+
+.food-chip span:first-child { font-size: 22px; }
+
+/* ===================== TESTIMONIALS / TAGLINES ===================== */
+#testimonials {
+  max-width: 100%;
+  padding: 80px 40px;
+  background: #0d0500;
+}
+
+#test-inner { max-width: 1200px; margin: 0 auto; }
+
+.tagline-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tcard {
+  background: linear-gradient(135deg, rgba(245,200,66,0.08), rgba(224,90,0,0.08));
+  border: 1px solid rgba(245,200,66,0.25);
+  border-radius: 18px;
+  padding: 28px 22px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.tcard:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 40px rgba(245,200,66,0.15);
+}
+
+.tcard-quote {
+  font-size: 60px;
+  color: var(--orange);
+  line-height: 0.8;
+  margin-bottom: 12px;
+  font-family: 'Playfair Display', serif;
+  opacity: 0.5;
+}
+
+.tcard-text { font-size: 17px; color: #ddd; line-height: 1.7; margin-bottom: 14px; }
+.tcard-author { font-size: 14px; color: var(--gold); font-weight: 700; font-family: 'Poppins', sans-serif; direction: ltr; }
+
+/* ===================== CTA ===================== */
+#cta {
+  max-width: 100%;
+  padding: 80px 40px;
+  background: linear-gradient(135deg, #1a0a00, #2d1200, #1a0a00);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+#cta::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,90,0,0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+.cta-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.cta-title span { color: var(--gold); }
+
+.cta-sub {
+  font-size: 16px;
+  color: #bbb;
+  font-family: 'Poppins', sans-serif;
+  direction: ltr;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+.cta-phone {
+  font-family: 'Poppins', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--gold);
+  direction: ltr;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+  display: block;
+}
+
+.btn-wa-big {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #20b858, #25D366);
+  color: #fff;
+  text-decoration: none;
+  padding: 18px 48px;
+  border-radius: 60px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  direction: ltr;
+  transition: all 0.3s;
+  box-shadow: 0 10px 40px rgba(37,211,102,0.5);
+  animation: pulse 2.5s infinite;
+}
+
+.btn-wa-big:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 16px 50px rgba(37,211,102,0.65);
+}
+
+.wa-icon-big { font-size: 28px; }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: #0a0300;
+  border-top: 2px solid var(--orange);
+  padding: 30px 40px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #666;
+  direction: ltr;
+}
+
+footer span { color: var(--orange); }
+
+/* ===================== FLOATING WA BUTTON ===================== */
+.float-wa {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 9999;
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 6px 30px rgba(37,211,102,0.55);
+  animation: pulse 2.5s infinite;
+  transition: transform 0.2s;
+}
+
+.float-wa:hover { transform: scale(1.12); }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-visual { height: 300px; order: -1; }
+  .why-grid, .tagline-cards { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  nav { padding: 12px 18px; }
+  .nav-links { display: none; }
+  .plate-3d { width: 220px; height: 220px; }
+  .orbit { width: 280px; height: 280px; }
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/923061323543?text=السلام علیکم، مجھے ڈائیٹ پلان کے بارے میں معلومات چاہیے" class="float-wa" target="_blank" title="WhatsApp">💬</a>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">ڈاکٹر رمشاء محمود</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/923061323543?text=السلام علیکم، ڈائیٹ پلان چاہیے" class="nav-wa" target="_blank">
+    💬 WhatsApp Now
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="floating-shapes">
+    <div class="shape"></div><div class="shape"></div><div class="shape"></div>
+    <div class="shape"></div><div class="shape"></div>
+  </div>
+
+  <div class="hero-content">
+    <!-- Text side -->
+    <div class="hero-text">
+      <div class="hero-badge">Clinical Dietitian &amp; Nutritionist</div>
+      <div class="hero-name">ڈاکٹر <span>رمشاء</span> محمود</div>
+      <div class="hero-title">ماہرِ غذائیت</div>
+      <div class="hero-degree">HND — Human Nutrition &amp; Dietetics</div><br>
+      <div class="hero-allied">📋 پریکٹس: الائیڈ ہسپتال فیصل آباد</div>
+      <div class="hero-address">📍 Ada Johal، 97 RB Khurrianwala، فیصل آباد</div>
+
+      <div class="hero-btns">
+        <a href="https://wa.me/923061323543?text=السلام علیکم، مجھے ڈائیٹ پلان کے بارے میں معلومات چاہیے" class="btn-wa" target="_blank">
+          💬 WhatsApp پر رابطہ کریں
+        </a>
+        <a href="#services" class="btn-scroll">خدمات دیکھیں ↓</a>
+      </div>
+    </div>
+
+    <!-- Visual side -->
+    <div class="hero-visual">
+      <div class="plate-3d">
+        <div class="plate-inner">🥗</div>
+      </div>
+
+      <div class="orbit">
+        <div class="orbit-item">🍎</div>
+        <div class="orbit-item">🥑</div>
+        <div class="orbit-item">🫐</div>
+        <div class="orbit-item">🥦</div>
+      </div>
+
+      <div class="stat-badge">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Natural Diet</div>
+      </div>
+      <div class="stat-badge">
+        <div class="stat-num">No</div>
+        <div class="stat-label">Supplements</div>
+      </div>
+      <div class="stat-badge">
+        <div class="stat-num">All Ages</div>
+        <div class="stat-label">Treated</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div id="services">
+<div id="services-inner">
+  <div class="sec-title reveal">
+    <h2>ہماری <span>خدمات</span></h2>
+    <div class="sec-line"></div>
+    <p>Every condition treated with natural food — no supplements</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal"><span class="service-icon">🔄</span><div class="service-title">PCOS / PCOD</div><div class="service-sub">Hormone Balance Diet</div></div>
+    <div class="service-card reveal"><span class="service-icon">📅</span><div class="service-title">بے قاعدہ ماہواری</div><div class="service-sub">Period Regulation Plan</div></div>
+    <div class="service-card reveal"><span class="service-icon">🤰</span><div class="service-title">حاملہ خواتین</div><div class="service-sub">Pregnancy Nutrition</div></div>
+    <div class="service-card reveal"><span class="service-icon">⚖️</span><div class="service-title">وزن کم کریں</div><div class="service-sub">Weight Loss Diet Plan</div></div>
+    <div class="service-card reveal"><span class="service-icon">💪</span><div class="service-title">وزن بڑھائیں</div><div class="service-sub">Weight Gain Plan</div></div>
+    <div class="service-card reveal"><span class="service-icon">✨</span><div class="service-title">خوبصورت فگر</div><div class="service-sub">Body Shaping Diet</div></div>
+    <div class="service-card reveal"><span class="service-icon">🩸</span><div class="service-title">ذیابطیس / شوگر</div><div class="service-sub">Diabetes Control Diet</div></div>
+    <div class="service-card reveal"><span class="service-icon">❤️</span><div class="service-title">بلڈ پریشر</div><div class="service-sub">Heart Health Plan</div></div>
+    <div class="service-card reveal"><span class="service-icon">🦋</span><div class="service-title">تھائرائیڈ</div><div class="service-sub">Thyroid Diet Plan</div></div>
+    <div class="service-card reveal"><span class="service-icon">🍼</span><div class="service-title">دودھ پلانے والی ماں</div><div class="service-sub">Lactation Diet Plan</div></div>
+    <div class="service-card reveal"><span class="service-icon">💆</span><div class="service-title">بالوں کا گرنا</div><div class="service-sub">Hair Loss Diet</div></div>
+    <div class="service-card reveal"><span class="service-icon">🌟</span><div class="service-title">جلد کی چمک</div><div class="service-sub">Skin Glow Diet</div></div>
+    <div class="service-card reveal"><span class="service-icon">🌿</span><div class="service-title">معدے کے مسائل</div><div class="service-sub">Gut Health Plan</div></div>
+    <div class="service-card reveal"><span class="service-icon">🦴</span><div class="service-title">یورک ایسڈ / گٹھیا</div><div class="service-sub">Uric Acid Diet</div></div>
+    <div class="service-card reveal"><span class="service-icon">👶</span><div class="service-title">بچوں کی غذا</div><div class="service-sub">Child Nutrition Plan</div></div>
+  </div>
+</div>
+</div>
+
+<!-- FOOD TICKER -->
+<div id="foods">
+<div id="foods-inner">
+  <div class="sec-title reveal">
+    <h2>قدرتی <span>غذائیں</span></h2>
+    <div class="sec-line"></div>
+    <p>Real food is the best medicine — no pills, no powders</p>
+  </div>
+
+  <div class="food-ticker">
+    <div class="food-chip"><span>🥗</span> سلاد</div>
+    <div class="food-chip"><span>🍎</span> سیب</div>
+    <div class="food-chip"><span>🥑</span> ایواکاڈو</div>
+    <div class="food-chip"><span>🫐</span> بلیو بیری</div>
+    <div class="food-chip"><span>🥦</span> بروکلی</div>
+    <div class="food-chip"><span>🐟</span> مچھلی</div>
+    <div class="food-chip"><span>🥚</span> انڈے</div>
+    <div class="food-chip"><span>🌾</span> اناج</div>
+    <div class="food-chip"><span>🫘</span> دالیں</div>
+    <div class="food-chip"><span>🍋</span> لیموں</div>
+    <div class="food-chip"><span>🧄</span> لہسن</div>
+    <div class="food-chip"><span>🫚</span> زیتون کا تیل</div>
+    <!-- duplicate for seamless loop -->
+    <div class="food-chip"><span>🥗</span> سلاد</div>
+    <div class="food-chip"><span>🍎</span> سیب</div>
+    <div class="food-chip"><span>🥑</span> ایواکاڈو</div>
+    <div class="food-chip"><span>🫐</span> بلیو بیری</div>
+    <div class="food-chip"><span>🥦</span> بروکلی</div>
+    <div class="food-chip"><span>🐟</span> مچھلی</div>
+    <div class="food-chip"><span>🥚</span> انڈے</div>
+    <div class="food-chip"><span>🌾</span> اناج</div>
+    <div class="food-chip"><span>🫘</span> دالیں</div>
+    <div class="food-chip"><span>🍋</span> لیموں</div>
+    <div class="food-chip"><span>🧄</span> لہسن</div>
+    <div class="food-chip"><span>🫚</span> زیتون کا تیل</div>
+  </div>
+
+  <div class="food-ticker2" style="margin-top:0;">
+    <div class="food-chip"><span>🍇</span> انگور</div>
+    <div class="food-chip"><span>🥕</span> گاجر</div>
+    <div class="food-chip"><span>🍯</span> شہد</div>
+    <div class="food-chip"><span>🌰</span> خشک میوے</div>
+    <div class="food-chip"><span>🫛</span> مٹر</div>
+    <div class="food-chip"><span>🥒</span> کھیرا</div>
+    <div class="food-chip"><span>🍊</span> مالٹا</div>
+    <div class="food-chip"><span>🌿</span> پودینہ</div>
+    <div class="food-chip"><span>🧅</span> پیاز</div>
+    <div class="food-chip"><span>🫙</span> دہی</div>
+    <div class="food-chip"><span>🍇</span> انگور</div>
+    <div class="food-chip"><span>🥕</span> گاجر</div>
+    <div class="food-chip"><span>🍯</span> شہد</div>
+    <div class="food-chip"><span>🌰</span> خشک میوے</div>
+    <div class="food-chip"><span>🫛</span> مٹر</div>
+    <div class="food-chip"><span>🥒</span> کھیرا</div>
+    <div class="food-chip"><span>🍊</span> مالٹا</div>
+    <div class="food-chip"><span>🌿</span> پودینہ</div>
+    <div class="food-chip"><span>🧅</span> پیاز</div>
+    <div class="food-chip"><span>🫙</span> دہی</div>
+  </div>
+</div>
+</div>
+
+<!-- WHY US -->
+<div id="why">
+<div id="why-inner">
+  <div class="sec-title reveal">
+    <h2>ہم کیوں <span>بہتر</span> ہیں؟</h2>
+    <div class="sec-line"></div>
+    <p>Science-backed nutrition from a qualified Allied Hospital practitioner</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon-wrap"><span class="why-icon-inner">🌿</span></div>
+      <div class="why-title">قدرتی علاج</div>
+      <div class="why-desc">No supplements, no pills. We treat every condition through carefully designed natural food plans that your body actually needs.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon-wrap"><span class="why-icon-inner">👩‍⚕️</span></div>
+      <div class="why-title">ماہر ڈاکٹر</div>
+      <div class="why-desc">HND qualified dietitian with hands-on practice from Allied Hospital Faisalabad — experienced across all age groups and conditions.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon-wrap"><span class="why-icon-inner">📱</span></div>
+      <div class="why-title">گھر بیٹھے علاج</div>
+      <div class="why-desc">Get your personalized diet plan via WhatsApp. No need to leave home — consultation, follow-up, and guidance all online.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon-wrap"><span class="why-icon-inner">👩</span></div>
+      <div class="why-title">خواتین کے لیے خاص</div>
+      <div class="why-desc">PCOS, PCOD, irregular periods, pregnancy, lactation, hormonal issues — specialized plans crafted specifically for women's health.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon-wrap"><span class="why-icon-inner">⚡</span></div>
+      <div class="why-title">ہر جسمانی قسم</div>
+      <div class="why-desc">Slim, heavy, or mixed body type — your plan is customized to your specific body, lifestyle, and health goals.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon-wrap"><span class="why-icon-inner">🔄</span></div>
+      <div class="why-title">مفت فالو اپ</div>
+      <div class="why-desc">We don't leave you alone. Free follow-up consultations to track your progress and adjust your plan as needed.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TAGLINES / TESTIMONIALS -->
+<div id="testimonials">
+<div id="test-inner">
+  <div class="sec-title reveal">
+    <h2><span>صحت</span> کی باتیں</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="tagline-cards">
+    <div class="tcard reveal">
+      <div class="tcard-quote">"</div>
+      <div class="tcard-text">کھانے سے بہترین دوا کوئی نہیں۔ صحیح غذا آپ کے جسم کو اندر سے ٹھیک کرتی ہے — بغیر کسی سائیڈ افیکٹ کے۔</div>
+      <div class="tcard-author">— Dr. Rimsha Mahmood</div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-quote">"</div>
+      <div class="tcard-text">PCOS اور ہارمونل مسائل صرف دوائیوں سے نہیں، بلکہ متوازن غذا اور درست لائف اسٹائل سے ٹھیک ہوتے ہیں۔</div>
+      <div class="tcard-author">— Dr. Rimsha Mahmood</div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-quote">"</div>
+      <div class="tcard-text">ہر انسان کا جسم مختلف ہے۔ آپ کا ڈائیٹ پلان بھی آپ کے لیے خاص ہونا چاہیے — نہ کہ کوئی عام نسخہ۔</div>
+      <div class="tcard-author">— Dr. Rimsha Mahmood</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CTA -->
+<div id="cta">
+  <div class="cta-inner reveal">
+    <div class="cta-title">آج ہی <span>شروع کریں</span></div>
+    <div class="cta-sub">Your journey to a healthier life begins with one message. Reach out now on WhatsApp and get your personalized diet plan.</div>
+    <span class="cta-phone">0306-1323543</span>
+    <br>
+    <a href="https://wa.me/923061323543?text=السلام علیکم ڈاکٹر رمشاء، مجھے ڈائیٹ پلان کے بارے میں معلومات چاہیے" class="btn-wa-big" target="_blank">
+      <span class="wa-icon-big">💬</span>
+      WhatsApp پر ابھی میسج کریں
+    </a>
+    <br><br>
+    <div style="color:#888; font-family:'Poppins',sans-serif; font-size:13px; direction:ltr;">
+      📍 Ada Johal, 97 RB Khurrianwala, Faisalabad &nbsp;|&nbsp; 🕙 10:00 AM – 5:00 PM Daily
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>Designed for <span>Dr. Rimsha Mahmood</span> — Clinical Dietitian &amp; Nutritionist, Faisalabad</div>
+  <div style="margin-top:6px;">HND Human Nutrition &amp; Dietetics | Allied Hospital Faisalabad | <span>03061323543</span></div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
